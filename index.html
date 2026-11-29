@@ -2,143 +2,184 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="description" content="Guía Digital San Diego - Visibilidad para tu negocio">
-    <meta name="keywords" content="Guía Digital, San Diego, Negocios, Emprendedores, Venezuela">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Guía Digital San Diego | Próximamente</title>
-
-    <link href="https://fonts.googleapis.com/css?family=Lato:100,300,400,700,900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/bootstrap.min.css" type="text/css">
-    <link rel="stylesheet" href="css/font-awesome.min.css" type="text/css">
-    <link rel="stylesheet" href="css/flaticon.css" type="text/css">
-    <link rel="stylesheet" href="css/nice-select.css" type="text/css">
-    <link rel="stylesheet" href="css/owl.carousel.min.css" type="text/css">
-    <link rel="stylesheet" href="css/magnific-popup.css" type="text/css">
-    <link rel="stylesheet" href="css/slicknav.min.css" type="text/css">
-    <link rel="stylesheet" href="css/style.css" type="text/css">
-    
+    <title>Guía Digital San Diego</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
     <style>
-        .hero-section { position: relative; background-size: cover; background-position: center; min-height: 80vh; display: flex; align-items: center; }
-        .hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10, 77, 104, 0.75); z-index: 1; }
-        .hero-content { position: relative; z-index: 2; text-align: center; color: white; }
-        .hero-content h1 { font-size: 3rem; font-weight: 900; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); margin-bottom: 15px; }
-        .hero-content p { font-size: 1.2rem; margin-bottom: 25px; text-shadow: 1px 1px 3px rgba(0,0,0,0.5); }
-        .hero-content h3 { color: #FFC107; font-weight: bold; margin-bottom: 35px; }
-        .btn-pulp { background: #FFC107; color: #0A4D68; font-weight: bold; padding: 15px 30px; border-radius: 50px; font-size: 1.2rem; text-decoration: none; display: inline-block; transition: 0.3s; }
-        .btn-pulp:hover { background: #e0a800; transform: scale(1.05); }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Lato', sans-serif; }
+        body { background: #f8f9fa; }
+
+        /* HEADER */
+        header {
+            background: #0A4D68;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        .logo img { height: 45px; }
+        .menu-toggle {
+            font-size: 2rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: white;
+            display: block;
+        }
+        .nav-links {
+            display: none;
+            position: absolute;
+            top: 75px;
+            left: 0;
+            width: 100%;
+            background: #0A4D68;
+            flex-direction: column;
+            text-align: center;
+            padding: 20px 0;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+        }
+        .nav-links.active { display: flex; }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            font-weight: bold;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .nav-links a:hover { background: #083b4f; }
+        .btn-header {
+            background: #FFC107;
+            color: #0A4D68;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        @media (min-width: 768px) {
+            .menu-toggle { display: none; }
+            .nav-links {
+                display: flex !important;
+                position: static;
+                flex-direction: row;
+                background: transparent;
+                box-shadow: none;
+                padding: 0;
+                width: auto;
+            }
+            .nav-links a { border: none; padding: 0 15px; }
+        }
+
+        /* HERO */
+        .hero {
+            background-image: url('img/isla-cumaca.jpg');
+            background-size: cover;
+            background-position: center;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(10, 77, 104, 0.75);
+            z-index: 1;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: white;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .hero-content img {
+            max-width: 150px;
+            width: 40%;
+            margin-bottom: 20px;
+        }
+        .hero-content h1 {
+            font-size: clamp(2rem, 8vw, 3.5rem);
+            font-weight: 900;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        .hero-content p {
+            font-size: clamp(1rem, 4vw, 1.4rem);
+            margin-bottom: 25px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+        .hero-content h3 {
+            color: #FFC107;
+            font-weight: bold;
+            margin-bottom: 30px;
+            font-size: clamp(1rem, 4vw, 1.3rem);
+        }
+        .btn-hero {
+            background: #FFC107;
+            color: #0A4D68;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.3s;
+        }
+        .btn-hero:hover { background: #e0a800; transform: scale(1.05); }
+
+        /* FOOTER */
+        footer {
+            background: #0A4D68;
+            color: white;
+            text-align: center;
+            padding: 25px 20px;
+        }
+        footer p { font-size: 0.9rem; color: #ccc; }
     </style>
 </head>
 <body>
-    <div id="preloder">
-        <div class="loader"></div>
-    </div>
 
-    <!-- Header Section Begin -->
-    <header class="header-section">
-        <div class="container-fluid">
-            <div class="logo">
-                <a href="./index.html"><img src="img/pulpito-logo.png" alt="Pulpo Guía" style="max-height: 50px;"></a>
-            </div>
-            <nav class="main-menu mobile-menu">
-                <ul>
-                    <li class="active"><a href="index.html">Inicio</a></li>
-                    <li><a href="#">Explorar</a></li>
-                    <li><a href="#">Ciudades</a></li>
-                    <li><a href="#">Noticias</a></li>
-                    <li><a href="#">Contacto</a></li>
-                </ul>
-            </nav>
-            <div class="header-right">
-                <div class="user-access">
-                    <a href="#">Registrarse /</a>
-                    <a href="#">Ingresar</a>
-                </div>
-                <a href="#" class="primary-btn" style="background: #FFC107; color: #0A4D68; font-weight: bold;">Pre-Regístrate</a>
-            </div>
-            <div id="mobile-menu-wrap"></div>
+    <!-- HEADER -->
+    <header>
+        <div class="logo">
+            <img src="img/pulpito-logo.png" alt="Pulpo Guía">
         </div>
+        <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('active')">☰</button>
+        <nav class="nav-links">
+            <a href="#">Inicio</a>
+            <a href="#">Explorar</a>
+            <a href="#">Ciudades</a>
+            <a href="#">Noticias</a>
+            <a href="#">Contacto</a>
+            <a href="https://wa.me/584227159158?text=Hola,%20quiero%20pre-registrarme%20en%20la%20Guía%20Digital%20San%20Diego" class="btn-header">Pre-Regístrate</a>
+        </nav>
     </header>
-    <!-- Header End -->
 
-    <!-- Hero Section Begin -->
-    <section class="hero-section" style="background-image: url('img/isla-cumaca.jpg');">
+    <!-- HERO (PORTADA) -->
+    <section class="hero">
         <div class="hero-overlay"></div>
-        <div class="container hero-content">
-            <img src="img/pulpo-grande.png" alt="Pulpo Tecnológico" style="max-width: 180px; margin-bottom: 20px;">
+        <div class="hero-content">
+            <img src="img/pulpo-grande.png" alt="Pulpo Tecnológico">
             <h1>Guía Digital San Diego</h1>
             <p>La visibilidad que tu negocio necesita. Sin ventajismos. Sin pagar grandes sumas.</p>
             <h3>¡Pre-Regístrate GRATIS y obtén tu primer mes de publicidad!</h3>
-            <a href="https://wa.me/584227159158?text=Hola,%20quiero%20pre-registrarme%20en%20la%20Guía%20Digital%20San%20Diego" class="btn-pulp">📲 Pre-Regístrate Ahora</a>
+            <a href="https://wa.me/584227159158?text=Hola,%20quiero%20pre-registrarme%20en%20la%20Guía%20Digital%20San%20Diego" class="btn-hero">📲 Pre-Regístrate Ahora</a>
         </div>
     </section>
-    <!-- Hero Section End -->
 
-    <!-- Categories Section Begin -->
-    <section class="categories-section spad">
-        <div class="container">
-            <div class="section-title text-center">
-                <h2>Explora las Categorías</h2>
-                <p>Encuentra los mejores negocios de San Diego</p>
-            </div>
-            <div class="row">
-                <div class="col-lg-3 col-md-6">
-                    <div class="categories-item set-bg" data-setbg="img/categories/cat-1.jpg" style="background-image: url('img/categories/cat-1.jpg');">
-                        <div class="categories-text">
-                            <h4>Comidas y Bebidas</h4>
-                            <p>Restaurantes, Panaderías</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <div class="categories-item set-bg" data-setbg="img/categories/cat-2.jpg" style="background-image: url('img/categories/cat-2.jpg');">
-                        <div class="categories-text">
-                            <h4>Salud y Bienestar</h4>
-                            <p>Clínicas, Farmacias</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <div class="categories-item set-bg" data-setbg="img/categories/cat-3.jpg" style="background-image: url('img/categories/cat-3.jpg');">
-                        <div class="categories-text">
-                            <h4>Servicios</h4>
-                            <p>Ferreterías, Talleres</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <div class="categories-item set-bg" data-setbg="img/categories/cat-4.jpg" style="background-image: url('img/categories/cat-4.jpg');">
-                        <div class="categories-text">
-                            <h4>Comercios</h4>
-                            <p>Bodegas, Tiendas</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- Categories Section End -->
-
-    <!-- Footer Section Begin -->
-    <footer class="footer-section spad">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-12 text-center">
-                    <p style="color: white;">Guía Digital San Diego - Un proyecto de emprendedores visionarios.</p>
-                    <p style="color: #ccc; font-size: 0.8rem;">© 2026 Todos los derechos reservados.</p>
-                </div>
-            </div>
-        </div>
+    <!-- FOOTER -->
+    <footer>
+        <p>Guía Digital San Diego - Un proyecto de emprendedores visionarios.</p>
+        <p>© 2026 Todos los derechos reservados.</p>
     </footer>
-    <!-- Footer Section End -->
 
-    <!-- Js Plugins -->
-    <script src="js/jquery-3.3.1.min.js"></script>
-    <script src="js/bootstrap.min.js"></script>
-    <script src="js/jquery.magnific-popup.min.js"></script>
-    <script src="js/jquery.slicknav.js"></script>
-    <script src="js/owl.carousel.min.js"></script>
-    <script src="js/jquery.nice-select.min.js"></script>
-    <script src="js/mixitup.min.js"></script>
-    <script src="js/main.js"></script>
 </body>
 </html>
