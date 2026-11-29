@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Guía Digital San Diego</title>
+    <title>Guía Digital San Diego - Ecosistema de Negocios</title>
     <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Lato', sans-serif; }
@@ -152,8 +152,8 @@
         <div class="logo">
             <img src="img/pulpito-logo.png" alt="Pulpo Guía">
         </div>
-        <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('active')">☰</button>
-        <nav class="nav-links">
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+        <nav class="nav-links" id="navLinks">
             <a href="#">Inicio</a>
             <a href="#">Explorar</a>
             <a href="#">Ciudades</a>
@@ -163,13 +163,13 @@
         </nav>
     </header>
 
-    <!-- HERO (PORTADA) -->
+    <!-- HERO -->
     <section class="hero">
         <div class="hero-overlay"></div>
         <div class="hero-content">
             <img src="img/pulpo-grande.png" alt="Pulpo Tecnológico">
             <h1>Guía Digital San Diego</h1>
-            <p>La visibilidad que tu negocio necesita. Sin ventajismos. Sin pagar grandes sumas.</p>
+            <p>La Guía Digital, además de ser un directorio potente, es un ecosistema de negocios para beneficiar a todos: un sistema de intercambio de ideas, planes y proyectos beneficiosos para la comunidad emprendedora.</p>
             <h3>¡Pre-Regístrate GRATIS y obtén tu primer mes de publicidad!</h3>
             <a href="https://wa.me/584227159158?text=Hola,%20quiero%20pre-registrarme%20en%20la%20Guía%20Digital%20San%20Diego" class="btn-hero">📲 Pre-Regístrate Ahora</a>
         </div>
@@ -177,9 +177,18 @@
 
     <!-- FOOTER -->
     <footer>
-        <p>Guía Digital San Diego - Un proyecto de emprendedores visionarios.</p>
+        <p>Guía Digital San Diego - Un ecosistema de negocios para la comunidad emprendedora.</p>
         <p>© 2026 Todos los derechos reservados.</p>
     </footer>
+
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+    </script>
 
 </body>
 </html>
