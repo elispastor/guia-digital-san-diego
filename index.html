@@ -463,5 +463,28 @@
     <script src="js/mixitup.min.js"></script>
     <script src="js/main.js"></script>
 </body>
-
+<script>
+$(document).ready(function () {
+    $('.banner-carousel').owlCarousel({
+        loop: true,
+        margin: 20,
+        nav: false,
+        dots: true,
+        autoplay: true,
+        autoplayTimeout: 4000,
+        autoplayHoverPause: true,
+        responsive: {
+            0: {
+                items: 1
+            },
+            768: {
+                items: 2
+            },
+            992: {
+                items: 3
+            }
+        }
+    });
+});
+</script>
 </html>
